@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+    <!-- Heading + Add Button -->
+    <div class="flex justify-between mb-6">
+
+        <h2 class="text-3xl font-bold">
+            All Students
+        </h2>
+
+        <a href="{% url 'add_student' %}"
+           class="bg-blue-600 text-white px-4 py-2 rounded">
+           Add Student
+        </a>
+
+    </div>
+
+
+    <!-- Search Bar -->
+    <form method="GET" class="mb-6">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ query|default:'' }}"
+            placeholder="Search by name..."
+            class="border p-2 rounded w-80"
+        >
+
+        <button
+            type="submit"
+            class="bg-green-600 text-white px-4 py-2 rounded ml-2">
+            Search
+        </button>
+
+        <a href="{% url 'student_list' %}"
+           class="bg-gray-500 text-white px-4 py-2 rounded ml-2">
+           Reset
+        </a>
+
+    </form>
+
+
+    <!-- Student Cards -->
+    {% for student in students %}
+
+    <div class="bg-white p-5 rounded shadow mb-4">
+
+        <!-- Student Image -->
+        {% if student.pic %}
+        <img src="{{ student.pic.url }}"
+             alt="student image"
+             class="w-32 h-32 object-cover rounded mb-4">
+        {% endif %}
+
+        <!-- Student Info -->
+        <h3 class="text-xl font-semibold">
+            {{ student.name }}
+        </h3>
+
+        <p class="mt-2">
+            Age: {{ student.age }}
+        </p>
+
+        <p>
+            Course: {{ student.course }}
+        </p>
+
+
+        <!-- Buttons -->
+        <div class="mt-4">
+
+            <!-- View -->
+            <a href="{% url 'view_student' student.pk %}"
+               class="bg-green-600 text-white px-3 py-2 rounded">
+               View
+            </a>
+
+            <!-- Edit -->
+            <a href="{% url 'edit_student' student.pk %}"
+               class="bg-yellow-500 text-white px-3 py-2 rounded ml-2">
+               Edit
+            </a>
+
+            <!-- Delete -->
+            <a href="{% url 'delete_student' student.pk %}"
+               class="bg-red-600 text-white px-3 py-2 rounded ml-2">
+               Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p class="text-gray-600">
+        No students available
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

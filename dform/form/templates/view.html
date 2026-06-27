@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+
+    <h2 class="text-2xl font-bold mb-4">
+        Student Details
+    </h2>
+
+    {% if student.pic %}
+        <img src="{{ student.pic.url }}"
+             class="w-40 h-40 rounded mb-4">
+    {% endif %}
+
+    <p class="mb-2">
+        <strong>Name:</strong> {{ student.name }}
+    </p>
+
+    <p class="mb-2">
+        <strong>Age:</strong> {{ student.age }}
+    </p>
+
+    <p class="mb-2">
+        <strong>Course:</strong> {{ student.course }}
+    </p>
+
+    <a href="{% url 'student_list' %}"
+       class="bg-blue-600 text-white px-4 py-2 rounded mt-4 inline-block">
+       Back
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+
+    <h2 class="text-2xl font-bold text-red-600 mb-4">
+        Delete Student
+    </h2>
+
+    <p class="mb-4">
+        Are you sure you want to delete
+        <strong>{{ student.name }}</strong> ?
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded"
+        >
+            Confirm Delete
+        </button>
+
+        <a href="{% url 'student_list' %}"
+           class="bg-gray-500 text-white px-4 py-2 rounded ml-2">
+           Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
